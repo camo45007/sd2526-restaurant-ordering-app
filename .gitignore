@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Flask
+instance/
+.webassets-cache
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Firebase credentials (keep local, don't commit)
+firebase-credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Google Cloud
+.gcloudignore
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
