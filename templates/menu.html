@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block title %}Menu - BuBurger{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">Our Menu</h1>
+    <p class="page-header__subtitle">{{ tagline }}</p>
+</div>
+
+{% if featured_combo %}
+<section class="hero-featured">
+    <div class="hero-featured__inner">
+        {% if featured_combo.get('image') %}
+        <div class="hero-featured__image-wrapper">
+            <img src="{{ url_for('static', filename='images/' + featured_combo.get('image')) }}" alt="{{ featured_combo.get('name', 'Featured Item') }}" class="hero-featured__image">
+        </div>
+        {% endif %}
+        <div class="hero-featured__content">
+            <span class="featured-badge">Limited Time Only</span>
+            <h2 class="hero-featured__title">{{ featured_combo.get('name', 'Featured Meal') }}</h2>
+            {% if featured_combo.get('description') %}
+            <p class="hero-featured__description">{{ featured_combo.get('description') }}</p>
+            {% else %}
+            <p class="hero-featured__description">BuBurger, fries and a drink - just for youuuu</p>
+            {% endif %}
+            <p class="hero-featured__savings">Save {{ featured_combo.get('discount_percent', 0) }}%</p>
+            <a href="{{ url_for('order_combo', combo_id=featured_combo_id) }}" class="btn btn--primary hero-featured__btn">Order Now</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% for cat_id, cat_data in categories %}
+{% set cat_items = items | selectattr('1.category', 'equalto', cat_id) | selectattr('1.available', 'equalto', true) | list %}
+{% if cat_items %}
+<section class="menu-section">
+    <div class="menu-section__header">
+        <h2 class="menu-section__title">{{ cat_data.get('name', cat_id) }}</h2>
+    </div>
+    <div class="menu-grid">
+        {% for item_id, item_data in cat_items %}
+        <div class="menu-card">
+            {% if item_data.get('image') %}
+            <img src="{{ url_for('static', filename='images/' + item_data.get('image')) }}" alt="{{ item_data.get('name', item_id) }}" class="menu-card__image">
+            {% endif %}
+            <div class="menu-card__content">
+                <h3 class="menu-card__name">{{ item_data.get('name', item_id) }}</h3>
+                {% if item_data.get('description') %}
+                <p class="menu-card__description">{{ item_data.get('description') }}</p>
+                {% endif %}
+                <p class="menu-card__price">
+                    {% if item_data.get('sizes') %}
+                        From £{{ "%.2f"|format(item_data['sizes'].values()|map(attribute='price')|min) }}
+                    {% else %}
+                        £{{ "%.2f"|format(item_data.get('price', 0)) }}
+                    {% endif %}
+                </p>
+                <div class="menu-card__action">
+                    <a href="{{ url_for('order_item', item_id=item_id) }}" class="btn btn--secondary btn--small">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endfor %}
+
+{% endblock %}

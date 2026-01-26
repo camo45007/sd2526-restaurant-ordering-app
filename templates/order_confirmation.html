@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Order Confirmed - BuBurger{% endblock %}
+
+{% block container_class %}container--narrow{% endblock %}
+
+{% block content %}
+<div class="confirmation">
+    <h1 class="confirmation__title">Thanks for your order!</h1>
+    
+    <p>Your order number is</p>
+    <div class="confirmation__order-number">#{{ order_number }}</div>
+    
+    <p class="confirmation__text">
+        {% if order_type == 'dine_in' %}
+        Please take a seat. We'll bring your order to you.
+        {% else %}
+        Please wait for your number to be called at the counter.
+        {% endif %}
+    </p>
+    
+    <div class="mt-lg">
+        <a href="{{ url_for('menu') }}" class="btn btn--secondary">Back to Menu</a>
+        <a href="{{ url_for('order_history') }}" class="btn btn--primary mt-sm">View My Orders</a>
+    </div>
+</div>
+{% endblock %}

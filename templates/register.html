@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - The Bournemouth Burger{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card__logo">Bu<span>Burger</span></div>
+        <p class="auth-card__tagline">{{ tagline }}</p>
+        
+        {% if success %}
+        <h2 class="auth-card__title">Account Created</h2>
+        <div class="message message--success">{{ success }}</div>
+        <a href="{{ url_for('login') }}" class="btn btn--primary">Sign In Now</a>
+        {% else %}
+        <h2 class="auth-card__title">Create Account</h2>
+        
+        {% if error %}
+        <div class="message message--error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post">
+            <div class="form__group">
+                <label class="form__label" for="username">Username</label>
+                <input class="form__input" type="text" id="username" name="username" placeholder="Choose a username" required minlength="3">
+            </div>
+            
+            <div class="form__group">
+                <label class="form__label" for="password">Password</label>
+                <input class="form__input" type="password" id="password" name="password" placeholder="Create a password" required minlength="6">
+            </div>
+            
+            <div class="form__group">
+                <label class="form__label" for="confirm_password">Confirm Password</label>
+                <input class="form__input" type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+            </div>
+            
+            <button type="submit" class="btn btn--primary">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

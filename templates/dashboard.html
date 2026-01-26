@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard - BuBurger{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">Orders Dashboard</h1>
+</div>
+
+{% if orders %}
+<table class="dashboard-table">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Item</th>
+            <th>Details</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td><strong>#{{ order.order_number or '' }}</strong></td>
+            <td>{{ order.username }}</td>
+            <td>{{ order.item }}</td>
+            <td><small>{{ order.notes or '' }}</small></td>
+            <td>{{ order.quantity }}</td>
+            <td>
+                <span class="status-badge status-badge--{{ order.status }}">{{ order.status }}</span>
+            </td>
+            <td><small>{{ order.created_at }}</small></td>
+            <td>
+                {% if order.status == 'pending' %}
+                <a href="{{ url_for('update_order_status', order_id=order.id, new_status='preparing') }}" class="btn btn--small btn--secondary">Start</a>
+                {% elif order.status == 'preparing' %}
+                <a href="{{ url_for('update_order_status', order_id=order.id, new_status='ready') }}" class="btn btn--small btn--gold">Ready</a>
+                {% elif order.status == 'ready' %}
+                <a href="{{ url_for('update_order_status', order_id=order.id, new_status='completed') }}" class="btn btn--small btn--primary">Complete</a>
+                {% else %}
+                <span style="color: var(--color-light-gray);">Done</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <h3 class="empty-state__title">No orders yet</h3>
+    <p class="empty-state__text">Orders will appear here when customers place them.</p>
+</div>
+{% endif %}
+{% endblock %}

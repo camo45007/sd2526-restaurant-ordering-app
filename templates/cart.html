@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}Cart - BuBurger{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">Your Cart</h1>
+</div>
+
+{% if cart_items %}
+<table class="cart-table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        {% set subtotal = item.get('price', 0) * item.get('quantity', 1) %}
+        <tr>
+            <td>
+                <div class="cart-table__item-name">{{ item.name }}</div>
+                <div class="cart-table__item-details">
+                    {% if item.size %}Size: {{ item.size }}{% endif %}
+                    {% if item.is_combo and item.combo_items %}<br>{{ item.combo_items|join(', ') }}{% endif %}
+                    {% if item.options %}<br>{{ item.options|join(', ') }}{% endif %}
+                </div>
+            </td>
+            <td class="cart-table__price">£{{ "%.2f"|format(item.get('price', 0)) }}</td>
+            <td>{{ item.get('quantity', 1) }}</td>
+            <td class="cart-table__price">£{{ "%.2f"|format(subtotal) }}</td>
+            <td>
+                <a href="{{ url_for('remove_cart', idx=loop.index0) }}" class="cart-table__remove">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+        <tr class="cart-table__total-row">
+            <td colspan="3" class="cart-table__total-label">Total</td>
+            <td class="cart-table__total-value">£{{ "%.2f"|format(total) }}</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="cart-actions">
+    <a href="{{ url_for('menu') }}" class="btn btn--secondary">Continue Shopping</a>
+    <a href="{{ url_for('checkout') }}" class="btn btn--primary">Proceed to Checkout</a>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <h3 class="empty-state__title">Your cart is empty</h3>
+    <p class="empty-state__text">Discover our exquisite selection and add something special.</p>
+    <a href="{{ url_for('menu') }}" class="btn btn--primary">Explore Menu</a>
+</div>
+{% endif %}
+{% endblock %}

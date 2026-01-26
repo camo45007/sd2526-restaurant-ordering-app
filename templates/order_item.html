@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ item_name }} - BuBurger{% endblock %}
+
+{% block container_class %}container--medium{% endblock %}
+
+{% block content %}
+<div class="order-card">
+    <h1 class="order-card__title">{{ item_name }}</h1>
+    
+    {% if not has_sizes %}
+    <p class="order-card__price">£{{ "%.2f"|format(item_data.get('price', 0)) }}</p>
+    {% endif %}
+    
+    
+    <form method="post">
+        {% if has_sizes %}
+        <div class="order-section">
+            <h4 class="order-section__title">Select Size</h4>
+            <div class="radio-group">
+                {% for size_id, size_data in item_data['sizes'].items() %}
+                <label class="radio-item">
+                    <input type="radio" name="size" value="{{ size_id }}" {% if loop.first %}checked{% endif %} required>
+                    <span>{{ size_data.get('name', size_id) }}</span>
+                    <span class="radio-item__price">£{{ "%.2f"|format(size_data.get('price', 0)) }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if has_options %}
+        <div class="order-section">
+            <h4 class="order-section__title">Customize</h4>
+            <div class="checkbox-group">
+                {% for opt_name, opt_available in item_data['options'].items() %}
+                {% if opt_available %}
+                <label class="checkbox-item">
+                    <input type="checkbox" name="{{ opt_name }}" id="opt_{{ opt_name }}">
+                    <span>{{ opt_name|capitalize }}</span>
+                </label>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="order-section">
+            <h4 class="order-section__title">Quantity</h4>
+            <div class="quantity-selector">
+                <select name="quantity">
+                    {% for i in range(1, 11) %}
+                    <option value="{{ i }}">{{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn--primary">Add to Cart</button>
+    </form>
+    
+    <p class="text-center mt-lg">
+        <a href="{{ url_for('menu') }}">← Back to Menu</a>
+    </p>
+</div>
+{% endblock %}

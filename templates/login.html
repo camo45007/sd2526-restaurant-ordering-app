@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Login - The Bournemouth Burger{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card__logo">Bu<span>Burger</span></div>
+        <p class="auth-card__tagline">{{ tagline }}</p>
+        
+        <h2 class="auth-card__title">Welcome back!</h2>
+        
+        {% if error %}
+        <div class="message message--error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post">
+            <div class="form__group">
+                <label class="form__label" for="username">Username</label>
+                <input class="form__input" type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="form__group">
+                <label class="form__label" for="password">Password</label>
+                <input class="form__input" type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn btn--primary">Sign In</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

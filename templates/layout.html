@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block body %}
+<header class="header">
+    <div class="container header__inner">
+        <a href="{{ url_for('menu') }}" class="header__logo">Bu<span>Burger</span></a>
+        <nav class="header__nav">
+            <a href="{{ url_for('menu') }}" class="header__link">Menu</a>
+            <a href="{{ url_for('order_history') }}" class="header__link">My Orders</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('dashboard') }}" class="header__link">Dashboard</a>
+            {% endif %}
+            <a href="{{ url_for('cart') }}" class="header__cart">
+                <span>Cart</span>
+                <span>({{ cart_count }})</span>
+            </a>
+            <a href="{{ url_for('logout') }}" class="header__link">Logout</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main">
+    <div class="container {% block container_class %}{% endblock %}">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p class="footer__text">© 2026 BuBurger</p>
+    </div>
+</footer>
+{% endblock %}

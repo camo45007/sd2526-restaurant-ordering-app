@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}My Orders - BuBurger{% endblock %}
+
+{% block container_class %}container--medium{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-header__title">My Orders</h1>
+</div>
+
+{% if order_groups %}
+{% for order_num, order_data in order_groups.items() %}
+<div class="order-history-card">
+    <div class="order-history-card__header">
+        <span class="order-history-card__number">Order #{{ order_num }}</span>
+        <span class="status-badge status-badge--{{ order_data.status }}">{{ order_data.status }}</span>
+    </div>
+    <p class="order-history-card__date">{{ order_data.created_at }}</p>
+    <ul class="order-history-card__items">
+        {% for item in order_data['items'] %}
+        <li class="order-history-card__item">
+            <span class="order-history-card__item-name">{{ item.item }} × {{ item.quantity }}</span>
+            {% if item.notes %}
+            <span class="order-history-card__item-details">{{ item.notes }}</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state">
+    <h3 class="empty-state__title">No orders yet</h3>
+    <p class="empty-state__text">Your order history will appear here once you place your first order.</p>
+    <a href="{{ url_for('menu') }}" class="btn btn--primary">Explore Menu</a>
+</div>
+{% endif %}
+{% endblock %}
